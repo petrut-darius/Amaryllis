@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Thread;
+use App\Services\FrontEndImageService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
@@ -26,6 +27,7 @@ class ThreadObserver
 
             foreach ($toDelete as $image) {
                 Storage::disk('event_images')->delete($image);
+                FrontEndImageService::deleteOptimized($image);
             }
         }
 
@@ -48,6 +50,7 @@ class ThreadObserver
         if ($thread->images) {
             foreach ($thread->images as $image) {
                 Storage::disk('event_images')->delete($image);
+                FrontEndImageService::deleteOptimized($image);
             }
         }
 

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Filament\Widgets\OptimizeImages;
 use App\Models\Arrangement;
 use App\Models\Baptism;
 use App\Models\Bouquet;
@@ -17,6 +18,7 @@ use App\Observers\EighteenthObserver;
 use App\Observers\FuneralArrangementObserver;
 use App\Observers\ThreadObserver;
 use App\Observers\WeddingObserver;
+use App\Services\FrontEndImageService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Vite;
@@ -29,7 +31,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
     }
 
     /**

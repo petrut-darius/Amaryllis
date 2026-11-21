@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Baptism;
+use App\Services\FrontEndImageService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
@@ -26,6 +27,7 @@ class BaptismObserver
 
             foreach ($toDelete as $image) {
                 Storage::disk('event_images')->delete($image);
+                FrontEndImageService::deleteOptimized($image);
             }
         }
 
@@ -48,6 +50,7 @@ class BaptismObserver
         if ($baptism->images) {
             foreach ($baptism->images as $image) {
                 Storage::disk('event_images')->delete($image);
+                FrontEndImageService::deleteOptimized($image);
             }
         }
 

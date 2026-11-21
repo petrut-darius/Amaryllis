@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Services\FrontEndImageService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -20,7 +21,7 @@ class BaptismResource extends JsonResource
             'description' => $this['description'],
             'images' => collect($this['images'])->map(function ($image) {
                 return [
-                    'path' => "/storage/event_images/{$image}",
+                    'path' => FrontEndImageService::url($image),
                 ];
             }),
         ];

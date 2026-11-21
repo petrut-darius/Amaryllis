@@ -126,6 +126,8 @@ const structuredData = computed(() => {
                             <img
                                 :src="image.path"
                                 :alt="wedding.name"
+                                loading="lazy"
+                                decoding="async"
                                 class="h-full w-full object-contain grayscale-[0.1] transition-all duration-[2s] group-hover:grayscale-0"
                             />
                         </div>

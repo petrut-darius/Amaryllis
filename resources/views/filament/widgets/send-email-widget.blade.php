@@ -12,14 +12,8 @@
                 </x-filament::input.select>
             </x-filament::input.wrapper>
             <br>
-            <x-filament::button
-                wire:click="dispatchMail"
-                wire:loading.attr="disabled"
-                color="danger"
-            >
-                <span wire:loading.remove wire:target="dispatchMail">Send to All Subscribers</span>
-                <span wire:loading wire:target="dispatchMail">Dispatching...</span>
-            </x-filament::button>
+            {{ $this->dispatchMail }}
         </div>
     </x-filament::section>
+    <x-filament-actions::modals />
 </x-filament-widgets::widget>

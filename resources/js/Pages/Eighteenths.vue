@@ -72,7 +72,9 @@ const structuredData = computed(() => {
                 <p
                     class="mx-auto max-w-2xl text-sm leading-relaxed font-semibold text-brand-charcoal/85 md:text-lg"
                 >
-                    Energie și culoare pentru momente memorabile. Celebrăm începutul vieții de adult prin artă florală contemporană, îndrăzneață și elegantă.
+                    Energie și culoare pentru momente memorabile. Celebrăm
+                    începutul vieții de adult prin artă florală contemporană,
+                    îndrăzneață și elegantă.
                 </p>
                 <div class="mx-auto h-[2px] w-12 bg-brand-ruby"></div>
             </div>
@@ -125,6 +127,8 @@ const structuredData = computed(() => {
                             <img
                                 :src="image.path"
                                 :alt="eighteenth.name"
+                                loading="lazy"
+                                decoding="async"
                                 class="h-full w-full object-contain grayscale-[0.1] transition-all duration-[2s] group-hover:grayscale-0"
                             />
                         </div>

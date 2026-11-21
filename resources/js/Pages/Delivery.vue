@@ -177,8 +177,14 @@ onMounted(() => {
                         </template>
                         <template #error="{ error, clearError }">
                             <div class="error-box">
-                            <p>{{ error instanceof Error ? error.message : String(error) }}</p>
-                            <button @click="clearError">Retry</button>
+                                <p>
+                                    {{
+                                        error instanceof Error
+                                            ? error.message
+                                            : String(error)
+                                    }}
+                                </p>
+                                <button @click="clearError">Retry</button>
                             </div>
                         </template>
                     </ErrorBoundary>
@@ -204,7 +210,7 @@ onMounted(() => {
                     >
                         <div class="group space-y-4">
                             <p
-                                class="text-xs font-bold tracking-[0.15em] text-brand-ruby md:text-brand-charcoal uppercase transition-colors duration-300 group-hover:md:text-brand-ruby md:text-sm"
+                                class="text-xs font-bold tracking-[0.15em] text-brand-ruby uppercase transition-colors duration-300 md:text-sm md:text-brand-charcoal group-hover:md:text-brand-ruby"
                             >
                                 Cum vor fi ambalate florile mele?
                             </p>
@@ -213,23 +219,24 @@ onMounted(() => {
                             >
                                 Folosim ambalaje minimaliste și ecologice care
                                 protejează florile, evidențiind în același timp
-                                frumusețea lor naturală. Fiecare aranjament include
-                                instrucțiuni de îngrijire și hrană pentru flori.
+                                frumusețea lor naturală. Fiecare aranjament
+                                include instrucțiuni de îngrijire și hrană
+                                pentru flori.
                             </p>
                         </div>
                         <div class="group space-y-4">
                             <p
-                                class="text-xs font-bold tracking-[0.15em] text-brand-ruby md:text-brand-charcoal uppercase transition-colors duration-300 group-hover:text-brand-ruby md:text-sm"
+                                class="text-xs font-bold tracking-[0.15em] text-brand-ruby uppercase transition-colors duration-300 group-hover:text-brand-ruby md:text-sm md:text-brand-charcoal"
                             >
                                 Pot solicita o oră specifică de livrare?
                             </p>
                             <p
                                 class="text-sm leading-relaxed font-normal text-brand-charcoal/80 md:text-base"
                             >
-                                Deși nu putem garanta ore exacte de livrare, facem
-                                tot posibilul pentru a respecta preferințele de
-                                dimineață sau după-amiază în intervalele noastre de
-                                livrare.
+                                Deși nu putem garanta ore exacte de livrare,
+                                facem tot posibilul pentru a respecta
+                                preferințele de dimineață sau după-amiază în
+                                intervalele noastre de livrare.
                             </p>
                         </div>
                     </div>
@@ -240,7 +247,7 @@ onMounted(() => {
                     <button
                         @click="show = !show"
                         type="button"
-                        class="group relative inline-flex items-center gap-2.5 rounded-full border border-brand-ruby/30 bg-white/90 px-6 py-2.5 text-xs font-bold tracking-[0.2em] text-brand-ruby uppercase shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-brand-ruby hover:bg-brand-ruby hover:text-white hover:shadow-md hover:shadow-brand-ruby/20 active:scale-95 focus:outline-none"
+                        class="group relative inline-flex items-center gap-2.5 rounded-full border border-brand-ruby/30 bg-white/90 px-6 py-2.5 text-xs font-bold tracking-[0.2em] text-brand-ruby uppercase shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-brand-ruby hover:bg-brand-ruby hover:text-white hover:shadow-md hover:shadow-brand-ruby/20 focus:outline-none active:scale-95"
                     >
                         <span>{{ show ? 'Show less' : 'Show more' }}</span>
                         <svg
@@ -251,7 +258,11 @@ onMounted(() => {
                             stroke="currentColor"
                             stroke-width="2.5"
                         >
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M19 9l-7 7-7-7"
+                            />
                         </svg>
                     </button>
                 </div>
@@ -316,6 +327,10 @@ onMounted(() => {
                                     <img
                                         :src="review.photo"
                                         :alt="review.name"
+                                        loading="lazy"
+                                        decoding="async"
+                                        width="48"
+                                        height="48"
                                         @error="handleImageError"
                                         class="h-12 w-12 rounded-full object-cover ring-2 ring-brand-cream ring-offset-2 grayscale transition-all duration-700 group-hover:grayscale-0"
                                     />
@@ -387,17 +402,19 @@ onMounted(() => {
 @media (max-width: 767px) {
     /* Mobile FAQ transition: Pure Fade-in top-to-bottom on enter, Pure Fade-out bottom-to-top on leave */
     .faq-toggle-enter-active {
-        transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                    max-height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        transition:
+            clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+            max-height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         max-height: 400px;
         overflow: hidden;
     }
 
     .faq-toggle-leave-active {
-        transition: clip-path 0.55s cubic-bezier(0.4, 0, 0.2, 1),
-                    opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-                    max-height 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+        transition:
+            clip-path 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+            opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+            max-height 0.55s cubic-bezier(0.4, 0, 0.2, 1);
         max-height: 400px;
         overflow: hidden;
     }

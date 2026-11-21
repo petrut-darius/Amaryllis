@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Arrangement;
+use App\Services\FrontEndImageService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
@@ -26,6 +27,7 @@ class ArrangementObserver
 
             foreach ($toDelete as $image) {
                 Storage::disk('event_images')->delete($image);
+                FrontEndImageService::deleteOptimized($image);
             }
         }
 
@@ -48,6 +50,7 @@ class ArrangementObserver
         if ($arrangement->images) {
             foreach ($arrangement->images as $image) {
                 Storage::disk('event_images')->delete($image);
+                FrontEndImageService::deleteOptimized($image);
             }
         }
 

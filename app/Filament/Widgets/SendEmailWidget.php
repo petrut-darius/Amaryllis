@@ -7,14 +7,20 @@ use App\Mail\UserContacted;
 use App\Mail\UserSubscribed;
 use App\Models\Subscriber;
 use Filament\Actions\Action;
+use Filament\Actions\Concerns\InteractsWithActions;
+use Filament\Actions\Contracts\HasActions;
 use Filament\Notifications\Notification;
+use Filament\Schemas\Concerns\InteractsWithSchemas;
+use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Widgets\Widget;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Mail;
 use Override;
 
-class SendEmailWidget extends Widget
+class SendEmailWidget extends Widget implements HasActions, HasSchemas
 {
+    use InteractsWithActions, InteractsWithSchemas;
+
     protected string $view = 'filament.widgets.send-email-widget';
 
     public string $selectedMail = "";
@@ -60,6 +66,14 @@ class SendEmailWidget extends Widget
         return $mailables;
     }
 
+    public function dispatchMailAction(): Action {
+        return Action::make("dispatchMail")
+                    ->action(fn () => $this->dispatchMail())
+                    ->label("Send mail to subscribers")
+                    ->requiresConfirmation()
+                    ->color("danger");
+    }
+
     public function dispatchMail(): void {
         abort_unless(Gate::allows("send-newsletter-mails"), 403);
 
@@ -82,14 +96,5 @@ class SendEmailWidget extends Widget
             ->title("Queued for {$subscribers->count()} subscribers")
             ->success()
             ->send();
-    }
-
-    public function getActions(): array {
-        return [
-            Action::make("dispatchMail")
-                ->requiresConfirmation()
-                ->modalHeading("Are you sure?")
-                ->action(fn () => $this->dispatchMail()),
-        ];
     }
 }

@@ -52,6 +52,7 @@ jobs:
           php artisan migrate --force
           php artisan view:clear
           php artisan optimize:clear
+          php artisan images:optimize
           php artisan optimize
           php artisan config:cache
           php artisan route:cache

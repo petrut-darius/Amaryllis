@@ -82,7 +82,7 @@ const structuredData = computed(() => {
             <!-- Baptisms List -->
             <div class="space-y-12 md:space-y-20">
                 <section
-                    v-for="(baptism) in baptisms.data"
+                    v-for="baptism in baptisms.data"
                     :key="baptism.id"
                     class="space-y-6 md:space-y-10"
                 >
@@ -127,6 +127,8 @@ const structuredData = computed(() => {
                             <img
                                 :src="image.path"
                                 :alt="baptism.name"
+                                loading="lazy"
+                                decoding="async"
                                 class="h-full w-full object-contain grayscale-[0.1] transition-all duration-[2s] group-hover:grayscale-0"
                             />
                         </div>

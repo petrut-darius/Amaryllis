@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Services\FrontEndImageService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -19,7 +20,7 @@ class ThreadResource extends JsonResource
             'name' => $this['name'],
             'description' => $this['description'],
             'color' => $this['color'],
-            'images' => $this['images'] ? "/storage/event_images/{$this['images']}" : null,
+            'images' => FrontEndImageService::url($this['images']),
             'occasion' => $this['occasion'] ? $this['occasion'] : null,
         ];
     }

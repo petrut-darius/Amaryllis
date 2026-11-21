@@ -31,9 +31,35 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 */
 
+// On-demand optimized image serving fallback
+Route::get('/storage/event_images/optimized/{filename}', function (string $filename) {
+    $baseName = pathinfo($filename, PATHINFO_FILENAME);
+    $targetPath = storage_path("app/public/event_images/optimized/{$baseName}.webp");
+
+    if (file_exists($targetPath)) {
+        return response()->file($targetPath, [
+            'Content-Type' => 'image/webp',
+            'Cache-Control' => 'public, max-age=31536000, immutable',
+        ]);
+    }
+
+    $sourceDir = storage_path('app/public/event_images');
+    $matches = glob("{$sourceDir}/{$baseName}.*");
+    if (!empty($matches)) {
+        if (\App\Services\FrontEndImageService::generate($matches[0], $targetPath)) {
+            return response()->file($targetPath, [
+                'Content-Type' => 'image/webp',
+                'Cache-Control' => 'public, max-age=31536000, immutable',
+            ]);
+        }
+    }
+
+    abort(404);
+})->where('filename', '[A-Za-z0-9_\-]+\.webp');
+
 // home
 Route::fallback(function (Request $request) {
-    if ($request->is('build/*') || $request->is('assets/*') || preg_match('/\.(?:js|css|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|otf|map|json)$/i', $request->path())) {
+    if ($request->is('build/*') || $request->is('assets/*') || preg_match('/\.(?:js|css|png|jpg|jpeg|gif|svg|ico|webp|woff|woff2|ttf|otf|map|json)$/i', $request->path())) {
         abort(404);
     }
     return Inertia::render('Welcome');

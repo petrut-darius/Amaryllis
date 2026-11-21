@@ -81,8 +81,8 @@ const structuredData = computed(() => {
                 <p
                     class="mx-auto max-w-2xl text-sm leading-relaxed font-semibold text-brand-charcoal/85 md:text-lg"
                 >
-                    Elevăm orice ocazie prin design floral artistic, transformând
-                    spațiile și momentele în experiențe de neuitat.
+                    Elevăm orice ocazie prin design floral artistic,
+                    transformând spațiile și momentele în experiențe de neuitat.
                 </p>
                 <div class="mx-auto h-[2px] w-12 bg-brand-ruby"></div>
             </div>
@@ -100,6 +100,8 @@ const structuredData = computed(() => {
                     <img
                         :src="category.image"
                         :alt="category.name"
+                        loading="lazy"
+                        decoding="async"
                         class="h-full w-full object-cover grayscale-[0.2] transition-all duration-[2s] group-hover:grayscale-0"
                     />
 

@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Eighteenth;
+use App\Services\FrontEndImageService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
@@ -26,6 +27,7 @@ class EighteenthObserver
 
             foreach ($toDelete as $image) {
                 Storage::disk('event_images')->delete($image);
+                FrontEndImageService::deleteOptimized($image);
             }
         }
 
@@ -48,6 +50,7 @@ class EighteenthObserver
         if ($eighteenth->images) {
             foreach ($eighteenth->images as $image) {
                 Storage::disk('event_images')->delete($image);
+                FrontEndImageService::deleteOptimized($image);
             }
         }
 

@@ -2,13 +2,14 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Widgets\OptimizeImages;
 use App\Filament\Widgets\SendEmailWidget;
-use Filament\Actions\Action;
 use Filament\Pages\Dashboard as BaseDashboard;
 use Override;
 
 class Dashboard extends BaseDashboard
 {
+    protected static ?string $title = "Admin page - thepdi";
 
     #[Override]
     protected function getHeaderActions(): array
@@ -28,12 +29,7 @@ class Dashboard extends BaseDashboard
     {
         return [
             SendEmailWidget::class,
+            OptimizeImages::class,
         ];
-    }
-
-    #[Override]
-    public function getFooterWidgetsColumns(): int|array
-    {
-        return 1;
     }
 }

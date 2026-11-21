@@ -1,4 +1,5 @@
-\<script setup lang="ts">
+\
+<script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { route } from '../ziggy';
@@ -197,7 +198,7 @@ const toggleMenu = () => {
     <!-- Mobile Navigation Toggle -->
     <button
         @click="toggleMenu"
-        class="relative z-[110] -mr-2 flex flex-col space-y-1.5 p-2 focus:outline-none md:hidden cursor-pointer"
+        class="relative z-[110] -mr-2 flex cursor-pointer flex-col space-y-1.5 p-2 focus:outline-none md:hidden"
         aria-label="Toggle navigation menu"
     >
         <span
@@ -234,7 +235,7 @@ const toggleMenu = () => {
             >
                 <button
                     @click="toggleMenu"
-                    class="absolute top-6 right-4 z-[210] flex flex-col space-y-1.5 focus:outline-none cursor-pointer"
+                    class="absolute top-6 right-4 z-[210] flex cursor-pointer flex-col space-y-1.5 focus:outline-none"
                     aria-label="Close navigation menu"
                 >
                     <span
@@ -253,6 +254,9 @@ const toggleMenu = () => {
                         src="/amaryllis_logo.png"
                         alt="Amaryllis Floral Design"
                         class="w-32 md:w-auto"
+                        width="128"
+                        height="48"
+                        decoding="async"
                     />
 
                     <nav class="flex flex-col items-start space-y-6 text-left">
@@ -285,7 +289,8 @@ const toggleMenu = () => {
                                         <svg
                                             class="h-5 w-5 transition-transform duration-300"
                                             :class="{
-                                                'rotate-180': isMobileDropdownOpen,
+                                                'rotate-180':
+                                                    isMobileDropdownOpen,
                                             }"
                                             fill="none"
                                             stroke="currentColor"

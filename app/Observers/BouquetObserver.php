@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Bouquet;
+use App\Services\FrontEndImageService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
@@ -26,6 +27,7 @@ class BouquetObserver
 
             if ($old) {
                 Storage::disk('event_images')->delete($old);
+                FrontEndImageService::deleteOptimized($old);
             }
         }
 
@@ -47,6 +49,7 @@ class BouquetObserver
     {
         if ($bouquet->images) {
             Storage::disk('event_images')->delete($bouquet->images);
+            FrontEndImageService::deleteOptimized($bouquet->images);
         }
 
         Cache::forget('bouquets');

@@ -107,6 +107,8 @@ const structuredData = computed(() => {
                         <img
                             :src="bouquet.images"
                             :alt="bouquet.name"
+                            loading="lazy"
+                            decoding="async"
                             class="h-full w-full object-cover grayscale-[0.3] transition-transform duration-[2s] will-change-transform group-hover:scale-110 group-hover:grayscale-0"
                         />
 
