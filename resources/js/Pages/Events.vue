@@ -8,20 +8,20 @@ const categories = [
     {
         name: 'Nunți',
         routeName: 'weddings',
-        image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800',
+        image: 'images/nunti.png',
         description:
             'Creăm amintiri atemporale pentru cea mai specială zi a ta.',
     },
     {
         name: 'Botezuri',
         routeName: 'baptisms',
-        image: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&q=80&w=800',
+        image: 'images/botezuri.png',
         description: 'Atingeri florale elegante pentru noile începuturi.',
     },
     {
         name: 'Majorate',
         routeName: 'eighteenths',
-        image: 'https://images.unsplash.com/photo-1530103043960-ef38714abb15?auto=format&fit=crop&q=80&w=800',
+        image: 'images/majorate.png',
         description:
             'Aranjamente vibrante pentru a sărbători momentele importante.',
     },

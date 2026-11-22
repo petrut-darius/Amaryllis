@@ -8,21 +8,21 @@ const categories = [
     {
         name: 'Buchete',
         routeName: 'bouquets',
-        image: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=800',
+        image: '/images/buchete.jpeg',
         description:
             'Compoziții realizate manual care surprind frumusețea sălbatică a naturii.',
     },
     {
         name: 'Aranjamente',
         routeName: 'arrangements',
-        image: 'https://images.unsplash.com/photo-1519214605650-76a613ee3245?auto=format&fit=crop&q=80&w=800',
+        image: '/images/aranjamente.jpeg',
         description:
             'Compoziții florale sofisticate pentru orice spațiu sau ocazie.',
     },
     {
         name: 'Aranjamente funerare',
         routeName: 'funeralArrangements',
-        image: 'https://images.unsplash.com/photo-1516567727245-ad8c68f3ec93?auto=format&fit=crop&q=80&w=800',
+        image: '/images/aranjamente_funerare.jpeg',
         description:
             'Omagii pline de grație și respect pentru a-i onora pe cei dragi.',
     },
