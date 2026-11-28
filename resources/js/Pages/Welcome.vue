@@ -191,7 +191,7 @@ const structuredData = computed(() => {
         <div class="mt-4">
             <!-- Hero Section: Editorial & Grand -->
             <section
-                class="animate-fade-in relative -mx-4 flex min-h-[75dvh] items-center justify-center sm:-mx-8"
+                class="relative -mx-4 flex min-h-[75dvh] items-center justify-center sm:-mx-8"
                 :style="{
                     marginBottom: isMobile
                         ? `${15 + heroScrollProgress * 10}dvh`
@@ -202,32 +202,21 @@ const structuredData = computed(() => {
                     class="absolute inset-0 z-0 transform-gpu overflow-hidden"
                     :style="{ opacity: 1 - heroScrollProgress }"
                 >
-                    <picture class="block h-full w-full">
-                        <source
-                            media="(min-width: 768px)"
-                            srcset="
-                                /images/hero-desktop-1200.webp 1200w,
-                                /images/hero-desktop-1600.webp 1600w
-                            "
-                            sizes="100vw"
-                            width="1600"
-                            height="900"
-                        />
-                        <img
-                            src="/images/hero-mobile-900.webp"
-                            srcset="
-                                /images/hero-mobile-640.webp 640w,
-                                /images/hero-mobile-900.webp 900w
-                            "
-                            sizes="100vw"
-                            width="900"
-                            height="1350"
-                            fetchpriority="high"
-                            decoding="async"
-                            alt="Buchet de flori proaspete creat în atelierul Amaryllis, Târgu Mureș"
-                            class="h-full w-full object-cover"
-                        />
-                    </picture>
+                    <img
+                        src="/images/hero-1448w.webp"
+                        srcset="
+                            /images/hero-800w.webp   800w,
+                            /images/hero-1448w.webp 1448w
+                        "
+                        sizes="100vw"
+                        alt="Buchet de flori proaspete creat în atelierul Amaryllis, Târgu Mureș"
+                        width="1448"
+                        height="1086"
+                        loading="eager"
+                        fetchpriority="high"
+                        decoding="sync"
+                        class="h-full w-full object-cover"
+                    />
                     <h1
                         class="mb-8 text-xs font-semibold tracking-[0.35em] text-brand-charcoal uppercase md:text-sm"
                     >
@@ -284,11 +273,18 @@ const structuredData = computed(() => {
                 >
                     <div class="group relative lg:col-span-7">
                         <div
-                            class="animate-reveal aspect-[4/5] overflow-hidden bg-brand-sage/20 shadow-2xl delay-300"
+                            class="aspect-[4/5] overflow-hidden bg-brand-sage/20 shadow-2xl"
                         >
                             <img
-                                src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&q=80&w=1200"
-                                alt="Philosophy"
+                                src="/images/home-second-1000w.webp"
+                                srcset="
+                                    /images/home-second-640w.webp   640w,
+                                    /images/home-second-1000w.webp 1000w
+                                "
+                                sizes="(min-width: 1024px) 58vw, 100vw"
+                                alt="Amaryllis - Transformăm spații în amintiri"
+                                width="1000"
+                                height="1333"
                                 loading="lazy"
                                 decoding="async"
                                 class="h-full w-full object-cover grayscale-[0.3]"

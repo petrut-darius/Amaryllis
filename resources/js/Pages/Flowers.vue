@@ -8,21 +8,30 @@ const categories = [
     {
         name: 'Buchete',
         routeName: 'bouquets',
-        image: '/images/buchete.jpeg',
+        image: '/images/buchete-800w.webp',
+        srcset: '/images/buchete-480w.webp 480w, /images/buchete-800w.webp 800w',
+        width: 800,
+        height: 1067,
         description:
             'Compoziții realizate manual care surprind frumusețea sălbatică a naturii.',
     },
     {
         name: 'Aranjamente',
         routeName: 'arrangements',
-        image: '/images/aranjamente.jpeg',
+        image: '/images/aranjamente-800w.webp',
+        srcset: '/images/aranjamente-480w.webp 480w, /images/aranjamente-800w.webp 800w',
+        width: 800,
+        height: 800,
         description:
             'Compoziții florale sofisticate pentru orice spațiu sau ocazie.',
     },
     {
         name: 'Aranjamente funerare',
         routeName: 'funeralArrangements',
-        image: '/images/aranjamente_funerare.jpeg',
+        image: '/images/aranjamente_funerare-800w.webp',
+        srcset: '/images/aranjamente_funerare-480w.webp 480w, /images/aranjamente_funerare-800w.webp 800w',
+        width: 800,
+        height: 1305,
         description:
             'Omagii pline de grație și respect pentru a-i onora pe cei dragi.',
     },
@@ -107,9 +116,14 @@ const structuredData = computed(() => {
                 >
                     <img
                         :src="category.image"
+                        :srcset="category.srcset"
+                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+                        :width="category.width"
+                        :height="category.height"
                         :alt="category.name"
-                        loading="lazy"
-                        decoding="async"
+                        loading="eager"
+                        fetchpriority="high"
+                        decoding="sync"
                         class="h-full w-full object-cover grayscale-[0.2] transition-all duration-[2s] group-hover:grayscale-0"
                     />
 

@@ -90,13 +90,21 @@ const structuredData = computed(() => {
                     </div>
                 </div>
                 <div
-                    class="group animate-reveal relative order-first aspect-[3/4] overflow-hidden shadow-xl delay-300 md:aspect-[4/5] md:shadow-2xl lg:order-last lg:col-span-6"
+                    class="group relative order-first aspect-[3/4] overflow-hidden bg-brand-cream shadow-xl md:aspect-[4/5] md:shadow-2xl lg:order-last lg:col-span-6"
                 >
                     <img
-                        src="images/about-us-main.jpeg"
+                        src="/images/about-us-main-960w.webp"
+                        srcset="
+                            /images/about-us-main-640w.webp 640w,
+                            /images/about-us-main-960w.webp 960w
+                        "
+                        sizes="(min-width: 1024px) 50vw, 100vw"
                         alt="Amaryllis Studio"
-                        loading="lazy"
-                        decoding="async"
+                        width="960"
+                        height="1280"
+                        loading="eager"
+                        fetchpriority="high"
+                        decoding="sync"
                         class="h-full w-full object-cover grayscale-[0.4] transition-all duration-[3s] group-hover:scale-110 group-hover:grayscale-0"
                     />
                     <div
@@ -125,11 +133,18 @@ const structuredData = computed(() => {
                     <!-- Column 1 -->
                     <div class="group space-y-6 md:col-span-6 md:space-y-8">
                         <div
-                            class="animate-reveal relative aspect-video overflow-hidden bg-brand-ruby/10 shadow-xl delay-300 md:aspect-[4/3] md:shadow-2xl"
+                            class="relative aspect-[3/4] overflow-hidden bg-brand-ruby/10 shadow-xl md:aspect-[4/5] md:shadow-2xl"
                         >
                             <img
-                                src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=1000"
+                                src="/images/about-us-second-960w.webp"
+                                srcset="
+                                    /images/about-us-second-640w.webp 640w,
+                                    /images/about-us-second-960w.webp 960w
+                                "
+                                sizes="(min-width: 768px) 50vw, 100vw"
                                 alt="Design Floral"
+                                width="960"
+                                height="1280"
                                 loading="lazy"
                                 decoding="async"
                                 class="h-full w-full object-cover grayscale-[0.2] transition-transform duration-[2s] group-hover:scale-110 group-hover:grayscale-0"
@@ -158,11 +173,18 @@ const structuredData = computed(() => {
                         class="group space-y-6 md:col-span-6 md:mt-10 md:space-y-8"
                     >
                         <div
-                            class="animate-reveal relative aspect-video overflow-hidden bg-brand-rose/10 shadow-xl delay-500 md:aspect-[4/3] md:shadow-2xl"
+                            class="relative aspect-[3/4] overflow-hidden bg-brand-rose/10 shadow-xl md:aspect-[4/5] md:shadow-2xl"
                         >
                             <img
-                                src="https://images.unsplash.com/photo-1453904300235-0f2f60b15b5d?auto=format&fit=crop&q=80&w=1000"
+                                src="/images/about-us-third-960w.webp"
+                                srcset="
+                                    /images/about-us-third-640w.webp 640w,
+                                    /images/about-us-third-960w.webp 960w
+                                "
+                                sizes="(min-width: 768px) 50vw, 100vw"
                                 alt="Evoluție"
+                                width="960"
+                                height="1280"
                                 loading="lazy"
                                 decoding="async"
                                 class="h-full w-full object-cover grayscale-[0.2] transition-transform duration-[2s] group-hover:scale-110 group-hover:grayscale-0"
@@ -218,6 +240,19 @@ const structuredData = computed(() => {
 </template>
 
 <style scoped>
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.8s ease-out forwards;
+}
+
 @keyframes fade-in-up {
     from {
         opacity: 0;
@@ -233,10 +268,29 @@ const structuredData = computed(() => {
     animation: fade-in-up 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
+@keyframes reveal {
+    from {
+        clip-path: inset(100% 0 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+.animate-reveal {
+    animation: reveal 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
 .delay-100 {
     animation-delay: 0.1s;
 }
 .delay-300 {
     animation-delay: 0.3s;
+}
+.delay-500 {
+    animation-delay: 0.5s;
+}
+.delay-700 {
+    animation-delay: 0.7s;
 }
 </style>

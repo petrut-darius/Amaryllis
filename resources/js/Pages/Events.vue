@@ -8,20 +8,29 @@ const categories = [
     {
         name: 'Nunți',
         routeName: 'weddings',
-        image: 'images/nunti.png',
+        image: '/images/nunti-800w.webp',
+        srcset: '/images/nunti-480w.webp 480w, /images/nunti-800w.webp 800w',
+        width: 800,
+        height: 532,
         description:
             'Creăm amintiri atemporale pentru cea mai specială zi a ta.',
     },
     {
         name: 'Botezuri',
         routeName: 'baptisms',
-        image: 'images/botezuri.png',
+        image: '/images/botezuri-800w.webp',
+        srcset: '/images/botezuri-480w.webp 480w, /images/botezuri-800w.webp 800w',
+        width: 800,
+        height: 600,
         description: 'Atingeri florale elegante pentru noile începuturi.',
     },
     {
         name: 'Majorate',
         routeName: 'eighteenths',
-        image: 'images/majorate.png',
+        image: '/images/majorate-800w.webp',
+        srcset: '/images/majorate-480w.webp 480w, /images/majorate-800w.webp 800w',
+        width: 800,
+        height: 1123,
         description:
             'Aranjamente vibrante pentru a sărbători momentele importante.',
     },
@@ -99,9 +108,14 @@ const structuredData = computed(() => {
                 >
                     <img
                         :src="category.image"
+                        :srcset="category.srcset"
+                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                        :width="category.width"
+                        :height="category.height"
                         :alt="category.name"
-                        loading="lazy"
-                        decoding="async"
+                        loading="eager"
+                        fetchpriority="high"
+                        decoding="sync"
                         class="h-full w-full object-cover grayscale-[0.2] transition-all duration-[2s] group-hover:grayscale-0"
                     />
 

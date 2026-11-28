@@ -8,12 +8,18 @@ const categories = [
     {
         name: 'Flori',
         routeName: 'flowers',
-        image: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&q=80&w=800',
+        image: '/images/gallery-flowers-960w.webp',
+        srcset: '/images/gallery-flowers-640w.webp 640w, /images/gallery-flowers-960w.webp 960w',
+        width: 960,
+        height: 1441,
     },
     {
         name: 'Evenimente',
         routeName: 'events',
-        image: 'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&q=80&w=800',
+        image: '/images/gallery-events-960w.webp',
+        srcset: '/images/gallery-events-640w.webp 640w, /images/gallery-events-960w.webp 960w',
+        width: 960,
+        height: 720,
     },
 ];
 
@@ -84,13 +90,18 @@ const structuredData = computed(() => {
                     v-for="category in categories"
                     :key="category.name"
                     :href="route(category.routeName)"
-                    class="group relative aspect-video overflow-hidden rounded-sm bg-brand-cream shadow-sm ring-1 ring-brand-charcoal/5 md:aspect-[16/9]"
+                    class="group relative aspect-square overflow-hidden rounded-sm bg-brand-cream shadow-sm ring-1 ring-brand-charcoal/5"
                 >
                     <img
                         :src="category.image"
+                        :srcset="category.srcset"
+                        sizes="(min-width: 768px) 50vw, 100vw"
+                        :width="category.width"
+                        :height="category.height"
                         :alt="category.name"
-                        loading="lazy"
-                        decoding="async"
+                        loading="eager"
+                        fetchpriority="high"
+                        decoding="sync"
                         class="h-full w-full object-cover grayscale-[0.2] transition-all duration-[2s] group-hover:scale-105 group-hover:grayscale-0"
                     />
                     <div
