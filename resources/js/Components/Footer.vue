@@ -210,7 +210,7 @@ const currentYear = new Date().getFullYear();
         <div
             class="mt-8 flex flex-col items-center justify-between space-y-6 border-t border-brand-cream/10 pt-8 text-[9px] tracking-[0.4em] text-brand-cream/30 uppercase sm:flex-row sm:space-y-0 md:text-[10px]"
         >
-            <p>&copy; {{ currentYear }} Amaryllis Floral Design.</p>
+            <p>&copy; {{ currentYear }} Amaryllis Floral Design. - realizat de <a href="https://bpestudio.netlify.app/">BPE</a></p>
             <div class="flex space-x-8">
                 <Link
                     :href="route('terms')"

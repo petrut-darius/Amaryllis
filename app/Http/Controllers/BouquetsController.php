@@ -15,16 +15,14 @@ class BouquetsController extends Controller
      */
     public function __invoke(Request $request)
     {
-        // get all bouquets
-        $bouquets = collect(Cache::remember('bouquets', 600, function () {
-            return Bouquet::all()->toArray();
-        }));
+        $bouquets = Cache::remember('bouquets', 600, function () {
+            return [
+                'data' => BouquetResource::collection(Bouquet::all())->resolve(),
+            ];
+        });
 
-        // dd($bouquets);
-
-        // return them
         return Inertia::render('Bouquets', [
-            'bouquets' => BouquetResource::collection($bouquets),
+            'bouquets' => $bouquets,
         ]);
     }
 }

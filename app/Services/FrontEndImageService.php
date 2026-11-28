@@ -12,6 +12,10 @@ class FrontEndImageService
      */
     protected const OPTIMIZED_DIR = 'event_images/optimized';
 
+    public const DEFAULT_MAX_WIDTH = 1200;
+
+    public const GRID_MAX_WIDTH = 800;
+
     /**
      * Get the optimized WebP URL for a given image filename on the front-end.
      * Generates the optimized image on demand if it does not already exist.
@@ -21,7 +25,7 @@ class FrontEndImageService
      * @param int $quality WebP quality factor (0-100).
      * @return string|null Optimized public URL or original fallback URL.
      */
-    public static function url(string|array|null $filename, int $maxWidth = 1200, int $quality = 82): ?string
+    public static function url(string|array|null $filename, int $maxWidth = self::DEFAULT_MAX_WIDTH, int $quality = 82): ?string
     {
         if (empty($filename)) {
             return null;
@@ -42,7 +46,8 @@ class FrontEndImageService
         // Normalize filename (strip any path prefixes)
         $cleanName = basename($filename);
         $baseName = pathinfo($cleanName, PATHINFO_FILENAME);
-        $targetFilename = "{$baseName}.webp";
+        $widthSuffix = $maxWidth === self::DEFAULT_MAX_WIDTH ? '' : "-{$maxWidth}w";
+        $targetFilename = "{$baseName}{$widthSuffix}.webp";
 
         $storagePublic = storage_path('app/public');
         $targetRelative = self::OPTIMIZED_DIR . '/' . $targetFilename;
@@ -59,6 +64,14 @@ class FrontEndImageService
             $generated = self::generate($sourcePath, $targetPath, $maxWidth, $quality);
             if ($generated && File::exists($targetPath)) {
                 return "/storage/" . $targetRelative;
+            }
+        }
+
+        // Fallback to default optimized WebP if width-specific generation wasn't possible
+        if ($widthSuffix !== '') {
+            $defaultRelative = self::OPTIMIZED_DIR . "/{$baseName}.webp";
+            if (File::exists($storagePublic . '/' . $defaultRelative)) {
+                return "/storage/" . $defaultRelative;
             }
         }
 
@@ -143,20 +156,34 @@ class FrontEndImageService
     }
 
     /**
-     * Delete the cached optimized WebP file for a given image.
+     * Delete the cached optimized WebP files (default and width variants) for a given image.
      */
-    public static function deleteOptimized(?string $filename): void
+    public static function deleteOptimized(string|array|null $filename): void
     {
         if (empty($filename)) {
             return;
         }
 
+        if (is_array($filename)) {
+            foreach ($filename as $item) {
+                self::deleteOptimized($item);
+            }
+            return;
+        }
+
         $cleanName = basename($filename);//ia si .txt
         $baseName = pathinfo($cleanName, PATHINFO_FILENAME);//ia doar numele
-        $targetPath = storage_path('app/public/' . self::OPTIMIZED_DIR . "/{$baseName}.webp");
+        $optimizedDir = storage_path('app/public/' . self::OPTIMIZED_DIR);
+        $defaultPath = "{$optimizedDir}/{$baseName}.webp";
 
-        if (File::exists($targetPath)) {
-            @unlink($targetPath);
+        if (File::exists($defaultPath)) {
+            @unlink($defaultPath);
+        }
+
+        foreach (glob("{$optimizedDir}/{$baseName}-*w.webp") ?: [] as $variantPath) {
+            if (File::exists($variantPath)) {
+                @unlink($variantPath);
+            }
         }
     }
 
@@ -186,8 +213,10 @@ class FrontEndImageService
             $cleanName = $file->getFilename();
             $baseName = pathinfo($cleanName, PATHINFO_FILENAME);
             $targetPath = storage_path('app/public/' . self::OPTIMIZED_DIR . "/{$baseName}.webp");
+            $gridTargetPath = storage_path('app/public/' . self::OPTIMIZED_DIR . "/{$baseName}-" . self::GRID_MAX_WIDTH . 'w.webp');
 
             if (self::generate($file->getRealPath(), $targetPath)) {
+                self::generate($file->getRealPath(), $gridTargetPath, self::GRID_MAX_WIDTH);
                 $optimizedCount++;
             } else {
                 $failedCount++;

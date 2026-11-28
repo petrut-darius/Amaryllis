@@ -14,6 +14,7 @@ class FuneralArrangementObserver
      */
     public function created(FuneralArrangement $funeralArrangement): void
     {
+        FrontEndImageService::url($funeralArrangement->images, FrontEndImageService::GRID_MAX_WIDTH);
         Cache::forget('funeralArrangements');
     }
 
@@ -39,6 +40,7 @@ class FuneralArrangementObserver
      */
     public function updated(FuneralArrangement $funeralArrangement): void
     {
+        FrontEndImageService::url($funeralArrangement->images, FrontEndImageService::GRID_MAX_WIDTH);
         Cache::forget('funeralArrangements');
     }
 

@@ -15,12 +15,14 @@ class ThreadController extends Controller
      */
     public function __invoke(Request $request)
     {
-        $threads = collect(Cache::remember('threads', 600, function () {
-            return Thread::all()->toArray();
-        }));
+        $threads = Cache::remember('threads', 600, function () {
+            return [
+                'data' => ThreadResource::collection(Thread::all())->resolve(),
+            ];
+        });
 
         return Inertia::render('Threads', [
-            'threads' => ThreadResource::collection($threads),
+            'threads' => $threads,
         ]);
     }
 }

@@ -14,6 +14,7 @@ class ArrangementObserver
      */
     public function created(Arrangement $arrangement): void
     {
+        FrontEndImageService::url($arrangement->images, FrontEndImageService::GRID_MAX_WIDTH);
         Cache::forget('arrangements');
     }
 
@@ -39,6 +40,7 @@ class ArrangementObserver
      */
     public function updated(Arrangement $arrangement): void
     {
+        FrontEndImageService::url($arrangement->images, FrontEndImageService::GRID_MAX_WIDTH);
         Cache::forget('arrangements');
     }
 

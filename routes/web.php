@@ -43,10 +43,17 @@ Route::get('/storage/event_images/optimized/{filename}', function (string $filen
         ]);
     }
 
+    $sourceBaseName = $baseName;
+    $maxWidth = \App\Services\FrontEndImageService::DEFAULT_MAX_WIDTH;
+    if (preg_match('/^(.+)-(\d+)w$/', $baseName, $matches)) {
+        $sourceBaseName = $matches[1];
+        $maxWidth = (int) $matches[2];
+    }
+
     $sourceDir = storage_path('app/public/event_images');
-    $matches = glob("{$sourceDir}/{$baseName}.*");
+    $matches = glob("{$sourceDir}/{$sourceBaseName}.*");
     if (!empty($matches)) {
-        if (\App\Services\FrontEndImageService::generate($matches[0], $targetPath)) {
+        if (\App\Services\FrontEndImageService::generate($matches[0], $targetPath, $maxWidth)) {
             return response()->file($targetPath, [
                 'Content-Type' => 'image/webp',
                 'Cache-Control' => 'public, max-age=31536000, immutable',

@@ -20,7 +20,7 @@ class BouquetResource extends JsonResource
             'name' => $this['name'],
             'description' => $this['description'],
             'color' => $this['color'],
-            'images' => FrontEndImageService::url($this['images']),
+            'images' => FrontEndImageService::url($this['images'], FrontEndImageService::GRID_MAX_WIDTH),
             'occasion' => $this['occasion'] ? $this['occasion'] : null,
         ];
     }

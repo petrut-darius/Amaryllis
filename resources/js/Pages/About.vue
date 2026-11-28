@@ -93,7 +93,7 @@ const structuredData = computed(() => {
                     class="group animate-reveal relative order-first aspect-[3/4] overflow-hidden shadow-xl delay-300 md:aspect-[4/5] md:shadow-2xl lg:order-last lg:col-span-6"
                 >
                     <img
-                        src="https://images.unsplash.com/photo-1596438459194-f275f413d6ff?auto=format&fit=crop&q=80&w=1000"
+                        src="images/about-us-main.jpeg"
                         alt="Amaryllis Studio"
                         loading="lazy"
                         decoding="async"

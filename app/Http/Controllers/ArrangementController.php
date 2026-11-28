@@ -15,12 +15,14 @@ class ArrangementController extends Controller
      */
     public function __invoke(Request $request)
     {
-        $arrangements = collect(Cache::remember('arrangements', 600, function () {
-            return Arrangement::all()->toArray();
-        }));
+        $arrangements = Cache::remember('arrangements', 600, function () {
+            return [
+                'data' => ArrangementResource::collection(Arrangement::all())->resolve(),
+            ];
+        });
 
         return Inertia::render('Arrangements', [
-            'arrangements' => ArrangementResource::collection($arrangements),
+            'arrangements' => $arrangements,
         ]);
     }
 }

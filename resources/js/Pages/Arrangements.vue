@@ -1,6 +1,7 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
 import { ref, computed } from 'vue';
+import CollectionCardImage from '@/Components/CollectionCardImage.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 
 const props = defineProps({
@@ -72,45 +73,41 @@ const structuredData = computed(() => {
             <div class="mx-auto max-w-4xl space-y-4 text-center md:space-y-6">
                 <div class="space-y-3">
                     <span
-                        class="animate-fade-in block text-xs font-extrabold tracking-[0.3em] text-brand-ruby uppercase md:text-sm"
+                        class="block text-xs font-extrabold tracking-[0.3em] text-brand-ruby uppercase md:text-sm"
                         >Artă Florală</span
                     >
                     <h1
-                        class="animate-reveal font-serif text-3xl text-brand-charcoal md:text-8xl"
+                        class="font-serif text-3xl text-brand-charcoal md:text-8xl"
                     >
                         Aranjamente
                     </h1>
                 </div>
                 <p
-                    class="animate-fade-in-up mx-auto max-w-2xl text-base leading-relaxed font-semibold text-brand-charcoal/85 italic delay-500 md:text-lg"
+                    class="mx-auto max-w-2xl text-base leading-relaxed font-semibold text-brand-charcoal/85 italic md:text-lg"
                 >
                     „Compoziții florale sofisticate ce îmbină echilibrat
                     culoarea, forma și textura pentru a înnobila orice spațiu.”
                 </p>
-                <div
-                    class="animate-fade-in mx-auto h-px w-24 bg-brand-ruby delay-700"
-                ></div>
+                <div class="mx-auto h-px w-24 bg-brand-ruby"></div>
             </div>
 
             <!-- Grid: Editorial Presentation -->
             <div
-                class="animate-fade-in-up grid grid-cols-1 gap-x-8 gap-y-8 delay-700 md:grid-cols-2 md:gap-x-12 md:gap-y-12 lg:grid-cols-3"
+                class="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2 md:gap-x-12 md:gap-y-12 lg:grid-cols-3"
             >
                 <div
-                    v-for="arrangement in arrangements.data"
+                    v-for="(arrangement, index) in arrangements.data"
                     :key="arrangement.id"
                     class="group flex flex-col space-y-4 md:space-y-6"
                 >
                     <!-- Image Container -->
                     <div
-                        class="relative aspect-[4/5] transform-gpu overflow-hidden bg-brand-cream shadow-2xl ring-1 ring-brand-charcoal/5"
+                        class="relative aspect-[4/5] overflow-hidden bg-brand-cream shadow-2xl ring-1 ring-brand-charcoal/5"
                     >
-                        <img
+                        <CollectionCardImage
                             :src="arrangement.images"
                             :alt="arrangement.name"
-                            loading="lazy"
-                            decoding="async"
-                            class="h-full w-full object-cover grayscale-[0.3] transition-transform duration-[2s] will-change-transform group-hover:scale-110 group-hover:grayscale-0"
+                            :eager="index < 3"
                         />
 
                         <!-- Desktop Overlay (Elegant Blur) -->

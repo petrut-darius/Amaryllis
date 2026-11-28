@@ -15,12 +15,14 @@ class FuneralArrangementController extends Controller
      */
     public function __invoke(Request $request)
     {
-        $funeralArrangements = collect(Cache::remember('funeralArrangements', 600, function () {
-            return FuneralArrangement::all()->toArray();
-        }));
+        $funeralArrangements = Cache::remember('funeralArrangements', 600, function () {
+            return [
+                'data' => FuneralArrangementResource::collection(FuneralArrangement::all())->resolve(),
+            ];
+        });
 
         return Inertia::render('FuneralArrangements', [
-            'funeralArrangements' => FuneralArrangementResource::collection($funeralArrangements),
+            'funeralArrangements' => $funeralArrangements,
         ]);
     }
 }

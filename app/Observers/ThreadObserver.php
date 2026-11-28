@@ -14,6 +14,7 @@ class ThreadObserver
      */
     public function created(Thread $thread): void
     {
+        FrontEndImageService::url($thread->images, FrontEndImageService::GRID_MAX_WIDTH);
         Cache::forget('threads');
     }
 
@@ -39,6 +40,7 @@ class ThreadObserver
      */
     public function updated(Thread $thread): void
     {
+        FrontEndImageService::url($thread->images, FrontEndImageService::GRID_MAX_WIDTH);
         Cache::forget('threads');
     }
 

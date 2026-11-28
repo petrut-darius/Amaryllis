@@ -14,6 +14,7 @@ class BouquetObserver
      */
     public function created(Bouquet $bouquet): void
     {
+        FrontEndImageService::url($bouquet->images, FrontEndImageService::GRID_MAX_WIDTH);
         Cache::forget('bouquets');
     }
 
@@ -39,6 +40,7 @@ class BouquetObserver
      */
     public function updated(Bouquet $bouquet): void
     {
+        FrontEndImageService::url($bouquet->images, FrontEndImageService::GRID_MAX_WIDTH);
         Cache::forget('bouquets');
     }
 
