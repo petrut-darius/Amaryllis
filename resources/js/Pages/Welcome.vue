@@ -1,3 +1,7 @@
+<script>
+let hasHeroLoaded = false;
+</script>
+
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
 import { ref, onMounted, onUnmounted, computed } from 'vue';
@@ -12,6 +16,8 @@ defineProps({
         type: Boolean,
     },
 });
+
+const shouldFadeInHero = !hasHeroLoaded;
 
 const scrollY = ref(0);
 const targetScrollY = ref(0);
@@ -51,6 +57,7 @@ const handleScroll = () => {
 };
 
 onMounted(() => {
+    hasHeroLoaded = true;
     updateHeaderHeight();
     targetScrollY.value = window.scrollY;
     scrollY.value = window.scrollY;
@@ -216,6 +223,7 @@ const structuredData = computed(() => {
                         fetchpriority="high"
                         decoding="sync"
                         class="h-full w-full object-cover"
+                        :class="{ 'animate-fade-in': shouldFadeInHero }"
                     />
                     <h1
                         class="mb-8 text-xs font-semibold tracking-[0.35em] text-brand-charcoal uppercase md:text-sm"
